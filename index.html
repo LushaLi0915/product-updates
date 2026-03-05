@@ -1,0 +1,142 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Product Updates</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body data-page="updates">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">■</span>
+      <span class="brand-name">PulseLog</span>
+      <span class="brand-sub">Updates & Feedback</span>
+    </div>
+
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link" href="./index.html">Updates</a>
+      <a class="nav-link" href="./feedback.html">Feedback</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <section class="page-head">
+      <div>
+        <h1 class="title">Product Updates <span class="title-cn">/ 产品更新</span></h1>
+        <p class="subtitle">可靠、克制、面向客户的更新记录</p>
+      </div>
+
+      <div class="head-meta">
+        <div class="kpi">
+          <div class="kpi-label">Visible items</div>
+          <div class="kpi-value" id="updatesCount" aria-live="polite">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin panel: hidden by default; shown in #admin / localStorage admin flag -->
+    <section id="adminPanel" class="panel panel-admin" hidden aria-labelledby="adminTitle">
+      <div class="panel-head">
+        <h2 id="adminTitle" class="panel-title">Author Mode <span class="muted">/ 作者模式</span></h2>
+        <div class="panel-actions">
+          <button class="btn btn-ghost" id="rememberAdminBtn" type="button">
+            Remember admin on this device
+          </button>
+          <button class="btn btn-ghost" id="exitAdminBtn" type="button">
+            Exit
+          </button>
+        </div>
+      </div>
+
+      <p class="note">
+        ⚠️ <strong>说明：</strong>这是静态站点，作者模式只能把草稿保存到 <code>localStorage</code>（仅本机浏览器可见），不会写入服务器。
+        要“真正发布”，请导出 JSON 后手动粘贴进 <code>script.js</code> 的默认更新数组。
+      </p>
+
+      <form id="adminForm" class="form grid" novalidate>
+        <div class="field span-6">
+          <label for="uTitle">Title <span class="req" aria-hidden="true">*</span></label>
+          <input id="uTitle" name="title" type="text" required maxlength="80"
+                 autocomplete="off"
+                 aria-describedby="uTitleHelp" />
+          <div class="help" id="uTitleHelp">短标题，建议 ≤ 60 字符。</div>
+        </div>
+
+        <div class="field span-3">
+          <label for="uType">Type <span class="req" aria-hidden="true">*</span></label>
+          <select id="uType" name="type" required>
+            <option value="Feature">Feature</option>
+            <option value="Improvement">Improvement</option>
+            <option value="Fix">Fix</option>
+            <option value="Insight">Insight</option>
+          </select>
+        </div>
+
+        <div class="field span-3">
+          <label for="uDate">Date</label>
+          <input id="uDate" name="date" type="date" />
+          <div class="help">留空则自动使用今天。</div>
+        </div>
+
+        <div class="field span-12">
+          <label for="uBody">Body <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="uBody" name="body" rows="4" required maxlength="700"
+                    aria-describedby="uBodyHelp"></textarea>
+          <div class="help" id="uBodyHelp">1–5 行，偏事实陈述；避免营销语。</div>
+        </div>
+
+        <div class="field span-12">
+          <label for="uImpact">Impact scope <span class="muted">(optional)</span></label>
+          <input id="uImpact" name="impact" type="text" maxlength="120"
+                 placeholder="e.g. APAC users / Admins only / Mobile"
+                 autocomplete="off" />
+        </div>
+
+        <div class="form-actions span-12">
+          <button class="btn btn-primary" type="submit">Add draft update</button>
+          <button class="btn" id="exportUpdatesBtn" type="button">Export JSON</button>
+          <button class="btn btn-ghost" id="clearDraftsBtn" type="button">Clear drafts</button>
+          <span class="muted small" id="adminStatus" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="field span-12" id="exportBox" hidden>
+          <label for="exportText">Exported JSON (copy & paste into script.js)</label>
+          <textarea id="exportText" rows="7" readonly></textarea>
+          <div class="form-actions">
+            <button class="btn btn-ghost" id="copyExportBtn" type="button">Copy</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Log</h2>
+
+        <div class="filters" role="tablist" aria-label="Update type filter">
+          <button class="chip is-active" data-filter="All" type="button" role="tab" aria-selected="true">All</button>
+          <button class="chip" data-filter="Feature" type="button" role="tab" aria-selected="false">Feature</button>
+          <button class="chip" data-filter="Improvement" type="button" role="tab" aria-selected="false">Improvement</button>
+          <button class="chip" data-filter="Fix" type="button" role="tab" aria-selected="false">Fix</button>
+          <button class="chip" data-filter="Insight" type="button" role="tab" aria-selected="false">Insight</button>
+        </div>
+      </div>
+
+      <div class="list" id="updatesList" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <span class="muted small">
+        Tip: add   </footer>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

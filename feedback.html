@@ -1,0 +1,117 @@
+<!-- feedback.html -->
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Product Feedback</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body data-page="feedback">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">■</span>
+      <span class="brand-name">PulseLog</span>
+      <span class="brand-sub">Updates & Feedback</span>
+    </div>
+
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link" href="./index.html">Updates</a>
+      <a class="nav-link" href="./feedback.html">Feedback</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <section class="page-head">
+      <div>
+        <h1 class="title">Product Feedback <span class="title-cn">/ 产品反馈</span></h1>
+        <p class="subtitle">简短即可。我会读。无需寒暄。请尽量给出复现路径或上下文。</p>
+      </div>
+
+      <div class="head-meta">
+        <div class="kpi">
+          <div class="kpi-label">Stored (this device)</div>
+          <div class="kpi-value" id="feedbackCount" aria-live="polite">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Submit</h2>
+        <div class="muted small">
+          MVP：仅保存在本机 <code>localStorage</code>，换设备不可见。
+        </div>
+      </div>
+
+      <form id="feedbackForm" class="form grid" novalidate>
+        <div class="field span-4">
+          <label for="fName">Name <span class="muted">(optional)</span></label>
+          <input id="fName" name="name" type="text" maxlength="60" autocomplete="organization" />
+        </div>
+
+        <div class="field span-4">
+          <label for="fRole">Role / Scenario <span class="muted">(optional)</span></label>
+          <input id="fRole" name="role" type="text" maxlength="60" autocomplete="off"
+                 placeholder="e.g. Ops / PM / Trader / API user" />
+        </div>
+
+        <div class="field span-4">
+          <label for="fType">Type <span class="req" aria-hidden="true">*</span></label>
+          <select id="fType" name="type" required>
+            <option value="" selected disabled>Select…</option>
+            <option value="Bug">Bug</option>
+            <option value="Suggestion">Suggestion</option>
+            <option value="Experience">Experience</option>
+          </select>
+        </div>
+
+        <div class="field span-12">
+          <label for="fMsg">Message <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="fMsg" name="message" rows="4" required maxlength="900"
+                    aria-describedby="fMsgHelp"></textarea>
+          <div class="help" id="fMsgHelp">尽量包含：期望/实际、截图线索、时间点或步骤。</div>
+        </div>
+
+        <div class="form-actions span-12">
+          <button class="btn btn-primary" type="submit">Submit</button>
+          <button class="btn btn-ghost" id="clearFeedbackBtn" type="button">Clear local</button>
+          <span class="muted small" id="feedbackStatus" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+        已收到。谢谢——我会读。
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Latest</h2>
+      </div>
+
+      <div id="feedbackEmpty" class="empty" hidden>
+        <div class="empty-title">No feedback yet</div>
+        <div class="empty-desc muted">
+          这里会显示你在本机提交的反馈记录（最新在最上）。
+        </div>
+      </div>
+
+      <div class="list" id="feedbackList" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <span class="muted small">
+        Note: user input is rendered with <code>textContent</code> to avoid XSS.
+      </span>
+    </footer>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
